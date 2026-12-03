@@ -1,0 +1,187 @@
+{
+  "meters": [
+    {
+      "id": "m1",
+      "epoch": "a",
+      "seq": 8,
+      "kind": "feed",
+      "raw": 18,
+      "at": 12
+    },
+    {
+      "id": "m2",
+      "epoch": "b",
+      "seq": 1,
+      "kind": "return",
+      "raw": 6,
+      "at": 14
+    },
+    {
+      "id": "m0",
+      "epoch": "a",
+      "seq": 7,
+      "kind": "feed",
+      "raw": 8,
+      "at": 9
+    }
+  ],
+  "valves": [
+    {
+      "branch": "X",
+      "span": [
+        9,
+        12
+      ],
+      "kind": "open"
+    },
+    {
+      "branch": "Y",
+      "span": [
+        10,
+        12
+      ],
+      "kind": "open"
+    }
+  ],
+  "pails": [
+    {
+      "id": "p1",
+      "tag": "A",
+      "kind": "position",
+      "tank": "X",
+      "at": 9
+    },
+    {
+      "id": "p2",
+      "tag": "A",
+      "kind": "weight",
+      "gross": 9,
+      "tare": 3,
+      "at": 15
+    },
+    {
+      "id": "p3",
+      "tag": "A",
+      "kind": "marked-shared",
+      "tanks": [
+        "X",
+        "Y"
+      ],
+      "at": 14
+    },
+    {
+      "id": "p4",
+      "tag": "A",
+      "kind": "quality",
+      "quality": "mixed",
+      "at": 15
+    },
+    {
+      "id": "p5",
+      "tag": "B",
+      "kind": "weight",
+      "gross": 5,
+      "tare": 2,
+      "at": 16
+    },
+    {
+      "id": "p6",
+      "tag": "B",
+      "kind": "quality",
+      "quality": "clear",
+      "at": 16
+    }
+  ],
+  "claims": [
+    {
+      "id": "a",
+      "kind": "paid",
+      "stand": "X",
+      "units": 4,
+      "at": 14
+    },
+    {
+      "id": "b",
+      "kind": "request",
+      "stand": "X",
+      "units": 4,
+      "at": 16
+    },
+    {
+      "id": "c",
+      "kind": "request",
+      "stand": "Y",
+      "units": 5,
+      "at": 16
+    },
+    {
+      "id": "d",
+      "kind": "fallback-accepted",
+      "stand": "X",
+      "units": 0,
+      "at": 17,
+      "returnedUnits": 2
+    }
+  ],
+  "resources": [
+    {
+      "id": "cart",
+      "transfer": "whole"
+    },
+    {
+      "id": "pump",
+      "transfer": "metered"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "x",
+      "tag": "A",
+      "stand": "X",
+      "kind": "confirmed-part",
+      "units": 2,
+      "at": 16
+    },
+    {
+      "id": "w",
+      "tag": "A",
+      "stand": "X",
+      "kind": "finished",
+      "units": 2,
+      "at": 18
+    },
+    {
+      "id": "u",
+      "tag": "A",
+      "stand": "X",
+      "kind": "reversed",
+      "units": 2,
+      "at": 19
+    }
+  ],
+  "stands": [
+    {
+      "id": "X",
+      "quality": [
+        "clear",
+        "mixed"
+      ],
+      "fallback": "dry"
+    },
+    {
+      "id": "Y",
+      "quality": [
+        "clear",
+        "mixed"
+      ],
+      "fallback": null
+    },
+    {
+      "id": "Z",
+      "quality": [
+        "clear"
+      ],
+      "fallback": null
+    }
+  ]
+}
