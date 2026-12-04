@@ -90,6 +90,13 @@
       "kind": "quality",
       "quality": "clear",
       "at": 16
+    },
+    {
+      "id": "p7",
+      "tag": "B",
+      "kind": "position",
+      "tank": "Z",
+      "at": 16
     }
   ],
   "claims": [
@@ -120,17 +127,58 @@
       "stand": "X",
       "units": 0,
       "at": 17,
-      "returnedUnits": 2
+      "returnedUnits": 2,
+      "request": "b"
+    },
+    {
+      "id": "e",
+      "kind": "approved-window",
+      "request": "b",
+      "stand": "X",
+      "units": 4,
+      "latestAt": 20,
+      "acceptsConfirmedPartial": true,
+      "at": 16
+    },
+    {
+      "id": "f",
+      "kind": "approved-window",
+      "request": "c",
+      "stand": "Y",
+      "units": 5,
+      "latestAt": 21,
+      "acceptsConfirmedPartial": false,
+      "at": 16
+    },
+    {
+      "id": "g",
+      "kind": "approved-window",
+      "request": "z-next",
+      "stand": "Z",
+      "units": 3,
+      "latestAt": 22,
+      "acceptsConfirmedPartial": false,
+      "at": 16
     }
   ],
   "resources": [
     {
       "id": "cart",
-      "transfer": "whole"
+      "transfer": "whole",
+      "availableSpan": [
+        17,
+        22
+      ],
+      "duration": 2
     },
     {
       "id": "pump",
-      "transfer": "metered"
+      "transfer": "metered",
+      "availableSpan": [
+        17,
+        22
+      ],
+      "duration": 2
     }
   ],
   "transfers": [
@@ -140,7 +188,9 @@
       "stand": "X",
       "kind": "confirmed-part",
       "units": 2,
-      "at": 16
+      "at": 16,
+      "request": "b",
+      "transferRef": "shift-A-X"
     },
     {
       "id": "w",
@@ -148,7 +198,9 @@
       "stand": "X",
       "kind": "finished",
       "units": 2,
-      "at": 18
+      "at": 18,
+      "request": "b",
+      "transferRef": "shift-A-X"
     },
     {
       "id": "u",
@@ -156,7 +208,9 @@
       "stand": "X",
       "kind": "reversed",
       "units": 2,
-      "at": 19
+      "at": 19,
+      "request": "b",
+      "transferRef": "shift-A-X"
     }
   ],
   "stands": [
@@ -166,7 +220,8 @@
         "clear",
         "mixed"
       ],
-      "fallback": "dry"
+      "fallback": "dry",
+      "canCombineSources": true
     },
     {
       "id": "Y",
@@ -174,14 +229,16 @@
         "clear",
         "mixed"
       ],
-      "fallback": null
+      "fallback": null,
+      "canCombineSources": true
     },
     {
       "id": "Z",
       "quality": [
         "clear"
       ],
-      "fallback": null
+      "fallback": null,
+      "canCombineSources": false
     }
   ]
 }
