@@ -333,19 +333,63 @@
           "stand": "Y",
           "tag": "A",
           "at": 22,
-          "fact": "original-return-link"
+          "fact": "original-return-link",
+          "correction": "fix-1"
         },
         {
           "id": "ya6",
           "kind": "bill-correction-received",
           "stand": "Y",
-          "at": 23
+          "at": 23,
+          "adjustment": "fix-1",
+          "by": "Y-counter"
         },
         {
           "id": "ya7",
           "kind": "next-request",
           "stand": "X",
-          "at": 23
+          "at": 23,
+          "request": "x-next",
+          "units": 1,
+          "availableEquipmentFrom": 24,
+          "latestAt": 28
+        },
+        {
+          "kind": "equipment-returned",
+          "resource": "pump",
+          "at": 24
+        },
+        {
+          "kind": "continued-availability",
+          "resource": "pump",
+          "span": [
+            24,
+            28
+          ],
+          "at": 24
+        },
+        {
+          "kind": "weighed",
+          "tag": "A",
+          "gross": 5,
+          "tare": 3,
+          "at": 24
+        },
+        {
+          "kind": "confirmed-part",
+          "request": "x-next",
+          "tag": "A",
+          "stand": "X",
+          "units": 1,
+          "at": 25
+        },
+        {
+          "kind": "finished",
+          "request": "x-next",
+          "tag": "A",
+          "stand": "X",
+          "units": 1,
+          "at": 26
         }
       ]
     },
@@ -394,9 +438,112 @@
           "id": "za5",
           "kind": "next-request",
           "stand": "X",
-          "at": 23
+          "at": 23,
+          "request": "x-next",
+          "units": 1,
+          "availableEquipmentFrom": 24,
+          "latestAt": 28
+        },
+        {
+          "kind": "equipment-returned",
+          "resource": "pump",
+          "at": 24
+        },
+        {
+          "kind": "continued-availability",
+          "resource": "pump",
+          "span": [
+            24,
+            28
+          ],
+          "at": 24
+        },
+        {
+          "kind": "weighed",
+          "tag": "A",
+          "gross": 9,
+          "tare": 3,
+          "at": 24
+        },
+        {
+          "kind": "confirmed-part",
+          "request": "x-next",
+          "tag": "A",
+          "stand": "X",
+          "units": 1,
+          "at": 25
+        },
+        {
+          "kind": "finished",
+          "request": "x-next",
+          "tag": "A",
+          "stand": "X",
+          "units": 1,
+          "at": 26
         }
       ]
+    }
+  ],
+  "rotation": [
+    {
+      "id": "feed-1",
+      "kind": "drawn",
+      "source": "supply-common",
+      "tag": "A",
+      "stand": "X",
+      "units": 6,
+      "at": 12
+    },
+    {
+      "id": "use-1",
+      "kind": "used",
+      "tag": "A",
+      "stand": "X",
+      "units": 4,
+      "at": 13,
+      "from": "feed-1"
+    },
+    {
+      "id": "return-1",
+      "kind": "recovered",
+      "from": "use-1",
+      "physicalFrom": "X",
+      "tag": "A",
+      "units": 3,
+      "at": 14
+    },
+    {
+      "id": "fix-1",
+      "kind": "provenance-corrected",
+      "from": "return-1",
+      "correctedPhysicalFrom": "Y",
+      "tag": "A",
+      "units": 1,
+      "at": 22
+    },
+    {
+      "id": "gain-b",
+      "kind": "source-confirmed",
+      "tag": "B",
+      "tank": "Z",
+      "units": 3,
+      "at": 18
+    }
+  ],
+  "billingTerms": [
+    {
+      "stand": "X",
+      "originalPaid": 4,
+      "basis": "physical-net",
+      "creditPerUnit": 1,
+      "confirmed": "original-metering"
+    },
+    {
+      "stand": "Y",
+      "originalPaid": 5,
+      "basis": "physical-net",
+      "creditPerUnit": 1,
+      "confirmed": "original-metering"
     }
   ]
 }
