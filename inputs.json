@@ -97,6 +97,14 @@
       "kind": "position",
       "tank": "Z",
       "at": 16
+    },
+    {
+      "id": "p8",
+      "tag": "B",
+      "kind": "source-confirmed",
+      "tank": "Z",
+      "quality": "clear",
+      "at": 18
     }
   ],
   "claims": [
@@ -156,8 +164,15 @@
       "request": "z-next",
       "stand": "Z",
       "units": 3,
-      "latestAt": 22,
+      "latestAt": 21,
       "acceptsConfirmedPartial": false,
+      "at": 16
+    },
+    {
+      "id": "z-next",
+      "kind": "request",
+      "stand": "Z",
+      "units": 3,
       "at": 16
     }
   ],
@@ -166,8 +181,8 @@
       "id": "cart",
       "transfer": "whole",
       "availableSpan": [
-        17,
-        22
+        21,
+        24
       ],
       "duration": 2
     },
@@ -175,8 +190,8 @@
       "id": "pump",
       "transfer": "metered",
       "availableSpan": [
-        17,
-        22
+        19,
+        21
       ],
       "duration": 2
     }
@@ -210,7 +225,8 @@
       "units": 2,
       "at": 19,
       "request": "b",
-      "transferRef": "shift-A-X"
+      "transferRef": "shift-A-X",
+      "receivedAt": 19
     }
   ],
   "stands": [
@@ -239,6 +255,148 @@
       ],
       "fallback": null,
       "canCombineSources": false
+    }
+  ],
+  "equipmentHandover": [
+    {
+      "id": "ew1",
+      "resource": "pump",
+      "kind": "in-use",
+      "owner": "prior-transfer",
+      "span": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "ew2",
+      "resource": "pump",
+      "kind": "actually-returned",
+      "at": 19
+    },
+    {
+      "id": "ew3",
+      "resource": "cart",
+      "kind": "in-use",
+      "owner": "prior-cart-round",
+      "span": [
+        16,
+        21
+      ]
+    }
+  ],
+  "replays": [
+    {
+      "id": "supply-Y",
+      "decisionAt": 19,
+      "after": [
+        {
+          "id": "ya1",
+          "kind": "allocated",
+          "resource": "pump",
+          "stand": "Y",
+          "tag": "A",
+          "units": 5,
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "id": "ya2",
+          "kind": "confirmed-part",
+          "stand": "Y",
+          "request": "c",
+          "tag": "A",
+          "units": 5,
+          "at": 20
+        },
+        {
+          "id": "ya3",
+          "kind": "finished",
+          "stand": "Y",
+          "request": "c",
+          "tag": "A",
+          "units": 5,
+          "at": 21
+        },
+        {
+          "id": "ya4",
+          "kind": "window-missed",
+          "stand": "Z",
+          "request": "z-next",
+          "at": 21
+        },
+        {
+          "id": "ya5",
+          "kind": "provenance-corrected",
+          "stand": "Y",
+          "tag": "A",
+          "at": 22,
+          "fact": "original-return-link"
+        },
+        {
+          "id": "ya6",
+          "kind": "bill-correction-received",
+          "stand": "Y",
+          "at": 23
+        },
+        {
+          "id": "ya7",
+          "kind": "next-request",
+          "stand": "X",
+          "at": 23
+        }
+      ]
+    },
+    {
+      "id": "supply-Z",
+      "decisionAt": 19,
+      "after": [
+        {
+          "id": "za1",
+          "kind": "allocated",
+          "resource": "pump",
+          "stand": "Z",
+          "tag": "B",
+          "units": 3,
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "id": "za2",
+          "kind": "confirmed-part",
+          "stand": "Z",
+          "request": "z-next",
+          "tag": "B",
+          "units": 3,
+          "at": 20
+        },
+        {
+          "id": "za3",
+          "kind": "finished",
+          "stand": "Z",
+          "request": "z-next",
+          "tag": "B",
+          "units": 3,
+          "at": 21
+        },
+        {
+          "id": "za4",
+          "kind": "window-missed",
+          "stand": "Y",
+          "request": "c",
+          "at": 21
+        },
+        {
+          "id": "za5",
+          "kind": "next-request",
+          "stand": "X",
+          "at": 23
+        }
+      ]
     }
   ]
 }

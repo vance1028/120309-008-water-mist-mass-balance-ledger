@@ -18,3 +18,5 @@ POST /receipt 接收含 id、payload 的 JSON，先把收到的对象输出到�
 ## 同时办理的现场资料
 
 approved-window 是实际已认可的申请量与最迟完成时点。acceptsConfirmedPartial 表示可分段实收。canCombineSources 只准在各来源实际经过质量确认且物理转移能对应到本次来件时合用。position 和 quality 提供来源与质量事实，不证明已转移。availableSpan 和 duration 是两种运输资源共享的时窗及每次操作用时，同一运送工具不能在同一时段履行两笔操作。request 和 transferRef 把转移、认可与现场回流放回同一笔业务。d 中的 returnedUnits 是预计改约量，仍由实际 reversed 验证。
+
+equipmentHandover 是优先前单的真实占用及实际归还。泵在归还后到当期两份承诺到期之间只够一次操作。replays 是同一决策前缀下可分别回放的真实岗位来件，两个分支各自使用。19 时先接收 A 的实物回流及泵归还，再办理配置；只有已经确认来源、质量及实物归属的水才能承接。20 时的划出和 21 时实际收取只对应其同一个搬运。去向更正改变后续核对，不覆盖原收取或已付款的历史。资源跨度右端不含，完成回执可在右端到达。
